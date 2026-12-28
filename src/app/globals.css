@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest: #12613f;
+  --color-forest-dark: #0d4b30;
+  --color-forest-soft: #e8f1ec;
+  --color-navy: #0a2940;
+  --color-navy-dark: #071e30;
+  --color-navy-soft: #edf1f5;
+  --color-gold: #c6a34a;
+  --color-gold-hover: #b8943b;
+  --color-gold-soft: #f7f1e0;
+  --color-cream: #f8f6f1;
+  --color-surface: #ffffff;
+  --color-line: #e4e0d5;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-navy);
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-navy);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  border-radius: 0 0 0.5rem 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.card-subtle {
+  background-color: #ffffff;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(10, 41, 64, 0.04);
+}
+
+@keyframes partner-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.partner-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: partner-marquee 45s linear infinite;
+}
+
+.partner-marquee-wrapper:hover .partner-marquee-track,
+.partner-marquee-wrapper:focus-within .partner-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-marquee-track {
+    animation: none;
+    overflow-x: auto;
+    width: 100%;
+  }
+}
